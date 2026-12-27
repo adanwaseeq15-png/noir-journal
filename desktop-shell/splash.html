@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Noir Journal</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 18px; background: #1e2761; color: #f1f5f9;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      .mark {
+        width: 84px; height: 84px; border-radius: 22px; background: #0a0a0a;
+        display: flex; align-items: center; justify-content: center;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+      h1 { font-size: 15px; letter-spacing: 0.34em; font-weight: 600; margin: 6px 0 0; text-transform: uppercase; }
+      p { margin: 0; font-size: 13px; color: #a9b6cc; }
+    </style>
+  </head>
+  <body>
+    <div class="mark">
+      <svg width="52" height="52" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 31 V13 L30 31 V13" fill="none" stroke="#f1f5f9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Noir Journal</h1>
+    <p id="msg">Starting…</p>
+    <p id="sub"></p>
+  </body>
+</html>
