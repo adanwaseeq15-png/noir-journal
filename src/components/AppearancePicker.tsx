@@ -22,8 +22,7 @@ const MATERIALS: { value: Material; label: string }[] = [
  * "Make it yours": pick a background picture, the panel material and
  * how strongly the picture shows through. The choice is kept in
  * localStorage and applied before first paint by the inline script in
- * the root layout; dark theme treats the picture black, light theme
- * treats the same picture white.
+ * the root layout; the picture is treated black (Noir is dark only).
  */
 export default function AppearancePicker() {
   const [open, setOpen] = useState(false);
@@ -53,12 +52,12 @@ export default function AppearancePicker() {
   return (
     <>
       <button
-        className="theme-toggle"
+        className="appearance-btn"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         title="Make it yours — background, material, picture strength"
       >
-        <svg viewBox="0 0 20 20" className="theme-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" className="appearance-btn-icon" aria-hidden="true">
           <rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
           <circle cx="7" cy="8" r="1.6" fill="currentColor" />
           <path d="M3 15.5 8 10.5l3 2.5 2.5-2L17 14.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
@@ -102,8 +101,7 @@ export default function AppearancePicker() {
             <p className="appearance-note">
               Your desk, panels and bars float over the picture. Choose how
               much of it shows through. Your numbers stay readable whatever
-              you pick. Dark theme treats the picture black, light theme
-              treats it white.
+              you pick.
             </p>
 
             <h3 className="appearance-heading">Background</h3>
