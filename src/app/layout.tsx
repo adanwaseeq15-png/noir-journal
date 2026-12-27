@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth";
 import LogoutButton from "@/components/LogoutButton";
 import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
+import AppearancePicker from "@/components/AppearancePicker";
 import SyncSidebar from "@/components/SyncSidebar";
 import NavLinks from "@/components/NavLinks";
 
@@ -27,6 +28,9 @@ export const metadata: Metadata = {
   description: "A trading journal. Green is profit, red is loss, nothing else shouts.",
 };
 
+
+const appearanceScript = `(function(){try{var a=JSON.parse(localStorage.getItem("noir-appearance")||"{}");var slug=/^[a-z-]+$/.test(a.background||"")?a.background:"marcus-aurelius";var r=document.documentElement;r.dataset.material=(a.material==="solid"||a.material==="clear")?a.material:"frosted";r.style.setProperty("--bg-image",'url("'+(slug==="marcus-aurelius"?"/wallpaper.svg":"/bg/"+slug+".svg")+'")');var s=typeof a.strength==="number"?Math.min(100,Math.max(0,a.strength)):65;r.style.setProperty("--strength",String(s/100));}catch(e){}})();`;
+
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -40,12 +44,14 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
         <div className="shell">
           <header className="topbar">
             <Link href="/" aria-label="Noir Journal — home">
               <Logo />
             </Link>
             <div className="topbar-right">
+              <AppearancePicker />
               <ThemeToggle />
               {user && <SyncSidebar />}
               {user ? (
