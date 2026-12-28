@@ -18,24 +18,10 @@ unsigned), click **More info → Run anyway**.
 
 Fallback (opens in a browser instead; needs Node.js 22+): inside
 `resources\app`, double-click `Launch.bat` (Windows), `Launch.command`
-(Mac) or run `./Launch.sh` (Linux).
-
-## Run it like an app (Windows)
-
-Noir is a local web app, so there is no `.exe` — the browser tab *is*
-the app window, and the black launcher window is Noir running (keep it
-open while you use it; closing it stops Noir). To stop opening the
-folder every time:
-
-1. Double-click **`Add Noir Icon.bat`** once.
-2. It puts a **Noir Journal** shortcut with the Noir logo on your
-   Desktop, and gives the Noir folder the logo as its icon too.
-3. From then on, double-click the Desktop shortcut — it starts Noir
-   and opens it in your browser automatically.
-
-The logo is the same single-stroke **N** from inside the app, saved as
-`noir.ico` (Windows) and `noir.png`. If you move the folder later,
-run `Add Noir Icon.bat` again so the shortcut points at the new place.
+(Mac) or run `./Launch.sh` (Linux). If you downloaded the source from
+GitHub instead of the app pack, those same launchers are in the top
+folder — they install and build on first run, and your data then lives
+in the `data` folder beside them.
 
 ## Look
 
@@ -43,11 +29,11 @@ The logo is a single-stroke **N** — up, diagonal, up, like the legs of a
 balance curve — in a rounded square; it also serves as the favicon.
 The mark and wordmark sit in the header on every page.
 
-Use the **Black / White toggle** in the header to switch themes. The
-black theme is a true inversion of the white one (green/red keep their
-profit/loss meaning in both). Your choice is saved in a cookie and
-rendered into the page by the server, so the right theme is there from
-the first paint — no flash.
+Noir is **dark theme only** — true black, with green/red reserved for
+profit and loss. Use **Make it yours** in the header to pick from 30
+bundled backgrounds and set the panel material (Solid / Frosted / Clear
+glass) and picture strength. Your choice is saved between launches, and
+everything floats in rounded translucent panels over the picture.
 
 ## Accounts & sign-in
 
@@ -63,19 +49,9 @@ are fully isolated: another user cannot see, open or post to yours
 (they get a 404, as if it didn't exist). Opening the app while signed
 out takes you straight to the login page.
 
-A black & white trading journal. Green is profit, red is loss — nothing else shouts.
+A dark trading journal. Green is profit, red is loss — nothing else shouts.
 
-## Run it
-
-Double-click the launcher for your system — no manual steps:
-
-- **Windows:** `Launch.bat`
-- **Mac:** `Launch.command`
-- **Linux:** `Launch.sh`
-
-First run installs dependencies and builds automatically, then opens
-http://localhost:3000 in your browser. Data lives in a local SQLite
-database at `data/noir.db` — it never leaves your machine.
+Your data lives in a local SQLite database on your machine — it never leaves it.
 
 ## What's in this build
 
