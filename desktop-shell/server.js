@@ -6,7 +6,8 @@ const path = require("path");
 const { createServer } = require("http");
 const { createRequire } = require("module");
 
-const appDir = __dirname;
+// Lives in desktop-shell/; the Next.js app root is one level up.
+const appDir = path.join(__dirname, "..");
 const PORT = 3000;
 const logPath = path.join(appDir, "noir-app.log");
 

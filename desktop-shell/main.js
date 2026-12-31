@@ -9,7 +9,10 @@ const http = require("http");
 const path = require("path");
 const fs = require("fs");
 
-const appDir = __dirname;
+// This file lives in desktop-shell/; the app root (package.json,
+// .next, data/) is one level up. Shell assets stay beside this file.
+const shellDir = __dirname;
+const appDir = path.join(__dirname, "..");
 const PORT = 3000;
 const URL = `http://localhost:${PORT}`;
 const logPath = path.join(appDir, "noir-app.log");
@@ -80,7 +83,7 @@ async function ensureServer() {
     return loadApp();
   }
   log("Starting server child…");
-  serverChild = spawn(process.execPath, [path.join(appDir, "server.js")], {
+  serverChild = spawn(process.execPath, [path.join(shellDir, "server.js")], {
     cwd: appDir,
     env: {
       ...process.env,
@@ -120,7 +123,7 @@ function createWindow() {
     minWidth: 380,
     minHeight: 560,
     title: "Noir Journal",
-    icon: path.join(appDir, "noir-icon.png"),
+    icon: path.join(shellDir, "noir-icon.png"),
     autoHideMenuBar: true,
     backgroundColor: "#1e2761",
     webPreferences: { contextIsolation: true, nodeIntegration: false },
@@ -141,7 +144,7 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(appDir, "splash.html"));
+  win.loadFile(path.join(shellDir, "splash.html"));
   void ensureServer();
 }
 
