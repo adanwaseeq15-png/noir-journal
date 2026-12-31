@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Rule } from "@/lib/rules";
+import { X } from "lucide-react";
 
 export default function RulesManager({
   accountId,
@@ -139,7 +140,7 @@ export default function RulesManager({
                 title="Delete rule"
                 aria-label="Delete rule"
               >
-                ×
+                <X size={14} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
           ))}

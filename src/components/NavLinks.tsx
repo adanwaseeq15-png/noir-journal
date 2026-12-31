@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BarChart3, CalendarDays, Wallet } from "lucide-react";
 
 const LINKS = [
-  { href: "/", label: "Accounts" },
-  { href: "/week", label: "Weekly log" },
-  { href: "/reports", label: "Reports" },
+  { href: "/", label: "Accounts", Icon: Wallet },
+  { href: "/week", label: "Weekly log", Icon: CalendarDays },
+  { href: "/reports", label: "Reports", Icon: BarChart3 },
 ];
 
 export default function NavLinks() {
@@ -23,6 +24,7 @@ export default function NavLinks() {
           href={l.href}
           className={isActive(l.href) ? "active" : undefined}
         >
+          <l.Icon size={15} strokeWidth={1.75} aria-hidden="true" />
           {l.label}
         </Link>
       ))}

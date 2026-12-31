@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { X } from "lucide-react";
 
 export default function DeleteTradeButton({ tradeId }: { tradeId: string }) {
   const router = useRouter();
@@ -32,7 +33,7 @@ export default function DeleteTradeButton({ tradeId }: { tradeId: string }) {
       title="Delete trade"
       aria-label="Delete trade"
     >
-      ×
+      <X size={14} strokeWidth={1.75} aria-hidden="true" />
     </button>
   );
 }

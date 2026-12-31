@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fraunces, Inter } from "next/font/google";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import { getCurrentUser } from "@/lib/auth";
 import LogoutButton from "@/components/LogoutButton";
@@ -8,18 +10,10 @@ import Logo from "@/components/Logo";
 import AppearancePicker from "@/components/AppearancePicker";
 import SyncSidebar from "@/components/SyncSidebar";
 import NavLinks from "@/components/NavLinks";
+import CommandPalette from "@/components/CommandPalette";
+import { Plus } from "lucide-react";
+import db from "@/lib/db";
 
-const display = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
-
-const sans = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
 
 export const metadata: Metadata = {
   title: "Noir — Trading Journal",
@@ -33,11 +27,16 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const user = await getCurrentUser();
+  const paletteAccounts = user
+    ? (db
+        .prepare("SELECT id, name FROM accounts WHERE user_id = ? ORDER BY created_at DESC")
+        .all(user.id) as unknown as { id: string; name: string }[]).map((a) => ({ ...a }))
+    : [];
   return (
     <html
       lang="en"
       data-theme="dark"
-      className={`${display.variable} ${sans.variable}`}
+      
       suppressHydrationWarning
     >
       <body>
@@ -48,13 +47,14 @@ export default async function RootLayout({
               <Logo />
             </Link>
             <div className="topbar-right">
+              {user && <CommandPalette accounts={paletteAccounts} />}
               <AppearancePicker />
               {user && <SyncSidebar />}
               {user ? (
                 <>
                   <span className="user-chip">{user.name}</span>
                   <Link href="/accounts/new" className="btn">
-                    + New account
+                    <Plus size={15} strokeWidth={2} aria-hidden="true" /> New account
                   </Link>
                   <LogoutButton />
                 </>

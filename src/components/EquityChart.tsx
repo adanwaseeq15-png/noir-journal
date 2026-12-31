@@ -71,8 +71,31 @@ export default function EquityChart({
   const y = (v: number) =>
     PAD_TOP + (1 - (v - yMin) / (yMax - yMin)) * (H - PAD_TOP - PAD_BOTTOM);
 
-  const line = points.map((p, i) => `${x(i)},${y(p.balance)}`).join(" ");
-  const area = `${PAD_X},${H - PAD_BOTTOM} ${line} ${x(points.length - 1)},${H - PAD_BOTTOM}`;
+  // Smooth curve through every point (Catmull-Rom -> cubic Bezier,
+  // control points clamped so the line never overshoots a balance).
+  const smoothPath = () => {
+    if (points.length < 3) {
+      return points.map((p, i) => `${i === 0 ? "M" : "L"} ${x(i)} ${y(p.balance)}`).join(" ");
+    }
+    let d = `M ${x(0)} ${y(points[0].balance)}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[Math.max(0, i - 1)].balance;
+      const p1 = points[i].balance;
+      const p2 = points[i + 1].balance;
+      const p3 = points[Math.min(points.length - 1, i + 2)].balance;
+      const c1 = p1 + (p2 - p0) / 6;
+      const c2 = p2 - (p3 - p1) / 6;
+      const lo = Math.min(p1, p2);
+      const hi = Math.max(p1, p2);
+      const clamp = (v: number) => Math.max(lo, Math.min(hi, v));
+      const dx = (x(i + 1) - x(i)) / 3;
+      d += ` C ${x(i) + dx} ${y(clamp(c1))}, ${x(i + 1) - dx} ${y(clamp(c2))}, ${x(i + 1)} ${y(p2)}`;
+    }
+    return d;
+  };
+  const linePath = smoothPath();
+  const areaPath = `${linePath} L ${x(points.length - 1)} ${H - PAD_BOTTOM} L ${PAD_X} ${H - PAD_BOTTOM} Z`;
+  const gridValues = [0.25, 0.5, 0.75].map((f) => yMin + (yMax - yMin) * f);
 
   // Stepped path: a floor changes at a trade (or a new day), never between.
   const stepPath = (values: number[]) => {
@@ -131,6 +154,20 @@ export default function EquityChart({
           onPointerDown={onHover}
           onPointerLeave={() => setHover(null)}
         >
+          <defs>
+            <linearGradient id="equity-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" className="chart-fill-top" />
+              <stop offset="100%" className="chart-fill-bottom" />
+            </linearGradient>
+          </defs>
+          {gridValues.map((v, i) => (
+            <g key={i}>
+              <line x1={PAD_X} x2={W - PAD_X} y1={y(v)} y2={y(v)} className="chart-grid" />
+              <text x={W - PAD_X} y={y(v) + 14} textAnchor="end" className="chart-grid-label">
+                {fmtMoney(v, account.currency)}
+              </text>
+            </g>
+          ))}
           {/* high water mark */}
           <line x1={PAD_X} x2={W - PAD_X} y1={y(hwm)} y2={y(hwm)} className="chart-hwm" />
           <text x={W - PAD_X} y={y(hwm) - 8} textAnchor="end" className="chart-label">
@@ -159,8 +196,8 @@ export default function EquityChart({
             </text>
           )}
 
-          <polygon points={area} className="chart-area" />
-          <polyline points={line} className="chart-line" />
+          <path d={areaPath} className="chart-area" fill="url(#equity-fill)" />
+          <path d={linePath} className="chart-line chart-line-draw" pathLength={1} />
 
           {points.map((p, i) =>
             p.result ? (

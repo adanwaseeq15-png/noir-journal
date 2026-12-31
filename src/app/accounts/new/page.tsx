@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
@@ -64,7 +65,7 @@ export default function NewAccountPage() {
   return (
     <div className="form-wrap">
       <Link href="/" className="backlink">
-        ← All accounts
+        <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" /> All accounts
       </Link>
       <div className="page-head">
         <h1>New account</h1>

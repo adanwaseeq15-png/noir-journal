@@ -17,7 +17,8 @@ import { getRules, computeDiscipline, type Rule } from "@/lib/rules";
 import { requireUser } from "@/lib/auth";
 import EquityChart from "@/components/EquityChart";
 import DeleteAccountButton from "@/components/DeleteAccountButton";
-import DeleteTradeButton from "@/components/DeleteTradeButton";
+import TradesTable from "@/components/TradesTable";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import RulesManager from "@/components/RulesManager";
 import AutoSyncOnOpen from "@/components/AutoSyncOnOpen";
 import { getConnectionForAccount } from "@/lib/connections";
@@ -84,7 +85,7 @@ export default async function AccountPage({
   return (
     <>
       <Link href="/" className="backlink">
-        ← All accounts
+        <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" /> All accounts
       </Link>
 
       <div className="head-row">
@@ -318,94 +319,7 @@ function Overview({
       </div>
 
       {stats.trades.length > 0 && (
-        <div className="card" style={{ padding: 0, overflowX: "auto" }}>
-          <table className="trades">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Pair</th>
-                <th>Dir</th>
-                <th>Result</th>
-                <th style={{ textAlign: "right" }}>P&amp;L</th>
-                <th>Charts</th>
-                <th>Mood</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...stats.trades].reverse().map((t) => (
-                <Fragment key={t.id}>
-                  <tr>
-                    <td style={{ whiteSpace: "nowrap" }}>{t.date}</td>
-                    <td style={{ fontWeight: 600 }}>{t.pair}</td>
-                    <td style={{ textTransform: "capitalize" }}>{t.direction}</td>
-                    <td>
-                      <span
-                        className={
-                          t.result === "win"
-                            ? "result-badge rb-win"
-                            : t.result === "loss"
-                              ? "result-badge rb-loss"
-                              : "result-badge"
-                        }
-                      >
-                        {t.result === "breakeven" ? "BE" : t.result}
-                      </span>
-                    </td>
-                    <td
-                      style={{ textAlign: "right" }}
-                      className={t.pnl > 0 ? "profit strong" : t.pnl < 0 ? "loss strong" : "strong"}
-                    >
-                      {fmtSigned(t.pnl, cur)}
-                    </td>
-                    <td className="chart-links">
-                      {t.chart_link && (
-                        <a href={t.chart_link} target="_blank" rel="noreferrer">
-                          Main
-                        </a>
-                      )}
-                      {t.chart_15m && (
-                        <a href={t.chart_15m} target="_blank" rel="noreferrer">
-                          15m
-                        </a>
-                      )}
-                      {t.chart_1h && (
-                        <a href={t.chart_1h} target="_blank" rel="noreferrer">
-                          1H
-                        </a>
-                      )}
-                      {t.chart_4h && (
-                        <a href={t.chart_4h} target="_blank" rel="noreferrer">
-                          4H
-                        </a>
-                      )}
-                    </td>
-                    <td>{t.mood ?? "—"}</td>
-                    <td>
-                      <DeleteTradeButton tradeId={t.id} />
-                    </td>
-                  </tr>
-                  {(t.confluences || t.notes) && (
-                    <tr className="trade-detail">
-                      <td colSpan={8}>
-                        {t.confluences && (
-                          <div>
-                            <strong>Confluences:</strong> {t.confluences}
-                          </div>
-                        )}
-                        {t.notes && (
-                          <div>
-                            <strong>Notes:</strong> {t.notes}
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TradesTable trades={stats.trades.map((t) => ({ ...t }))} currency={cur} />
       )}
     </>
   );
@@ -523,7 +437,7 @@ function Calendar({
           href={`/accounts/${account.id}?tab=calendar&month=${ym(prev)}`}
           className="btn btn-ghost"
         >
-          ← {MONTHS[prev.getMonth()]}
+          <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" /> {MONTHS[prev.getMonth()]}
         </Link>
         <h2>
           {MONTHS[month]} {year}
@@ -532,7 +446,7 @@ function Calendar({
           href={`/accounts/${account.id}?tab=calendar&month=${ym(next)}`}
           className="btn btn-ghost"
         >
-          {MONTHS[next.getMonth()]} →
+          {MONTHS[next.getMonth()]} <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" />
         </Link>
       </div>
 

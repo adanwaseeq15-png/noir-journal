@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { RefreshCw, X } from "lucide-react";
 
 interface PublicConnection {
   id: string;
@@ -29,6 +31,7 @@ interface JournalAccount {
 export default function SyncSidebar() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
   const [connections, setConnections] = useState<PublicConnection[]>([]);
   const [accounts, setAccounts] = useState<JournalAccount[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -188,13 +191,14 @@ export default function SyncSidebar() {
   return (
     <>
       <button type="button" className="btn btn-ghost" onClick={openPanel}>
-        Auto-sync
+        <RefreshCw size={15} strokeWidth={1.75} aria-hidden="true" /> Auto-sync
       </button>
 
+      <AnimatePresence>
       {open && (
         <>
-          <div className="sync-backdrop" onClick={() => setOpen(false)} />
-          <aside className="sync-panel" aria-label="Auto-sync connections">
+          <motion.div className="sync-backdrop" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }} />
+          <motion.aside className="sync-panel" aria-label="Auto-sync connections" initial={reduce ? { opacity: 0 } : { x: 24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={reduce ? { opacity: 0 } : { x: 24, opacity: 0 }} transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}>
             <div className="sync-head">
               <h2>Auto-sync trades</h2>
               <button
@@ -203,7 +207,7 @@ export default function SyncSidebar() {
                 onClick={() => setOpen(false)}
                 aria-label="Close"
               >
-                ×
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
@@ -379,9 +383,10 @@ export default function SyncSidebar() {
                 Create a journal account first, then connect it here.
               </p>
             )}
-          </aside>
+          </motion.aside>
         </>
       )}
+      </AnimatePresence>
     </>
   );
 }

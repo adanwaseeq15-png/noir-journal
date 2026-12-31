@@ -1,3 +1,9 @@
+/* Self-hosted fonts (Fontsource): the app builds and runs fully offline. */
+:root {
+  --font-display: "Fraunces Variable";
+  --font-sans: "Inter Variable";
+}
+
 /* Light theme — Clean Institutional: warm off-white ground, pure white
    cards, deep navy brand, forest green / deep crimson for P&L. */
 :root {
@@ -2959,4 +2965,161 @@ body::before {
     height: 128px;
     padding: 14px;
   }
+}
+
+/* --- Library pass (Dec 31): lucide icons, motion, TanStack table,
+   command palette, chart craft. shadcn-style tokens in existing CSS. --- */
+.btn, .appearance-btn, .mainnav a, .cmdk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.inline-icon { vertical-align: -2px; }
+.icon-btn, .sync-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Command palette */
+.cmdk-btn {
+  background: transparent;
+  border: 1px solid var(--line, rgba(255,255,255,0.14));
+  color: inherit;
+  border-radius: 10px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.cmdk-btn:hover { opacity: 1; }
+.cmdk-btn kbd {
+  font-family: inherit;
+  font-size: 11px;
+  border: 1px solid var(--line, rgba(255,255,255,0.18));
+  border-radius: 5px;
+  padding: 1px 5px;
+  opacity: 0.7;
+}
+.cmdk-backdrop { z-index: 60; }
+.cmdk {
+  position: fixed;
+  z-index: 61;
+  top: 12vh;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(560px, calc(100vw - 32px));
+  border-radius: 16px;
+  border: 1px solid var(--line, rgba(255,255,255,0.14));
+  background: var(--panel-solid, #101010);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+.cmdk-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line, rgba(255,255,255,0.1));
+}
+.cmdk-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+}
+.cmdk-list { list-style: none; margin: 0; padding: 8px; max-height: 320px; overflow-y: auto; }
+.cmdk-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.cmdk-item.active { background: rgba(255,255,255,0.08); }
+.cmdk-label { font-weight: 500; }
+.cmdk-hint { margin-left: auto; font-size: 12px; opacity: 0.55; }
+.cmdk-empty { padding: 14px 12px; font-size: 14px; opacity: 0.6; }
+
+/* Trades table toolbar + sorting */
+.trades-card { padding: 0; overflow: hidden; }
+.trades-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line, rgba(255,255,255,0.1));
+}
+.trades-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line, rgba(255,255,255,0.14));
+  border-radius: 10px;
+  padding: 7px 12px;
+  min-width: 220px;
+}
+.trades-search input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  width: 100%;
+}
+.segmented-4 { grid-template-columns: repeat(4, 1fr); }
+.trades-count { margin-left: auto; font-size: 12px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.trades-scroll { overflow-x: auto; }
+.th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.th-sort-idle { opacity: 0.35; }
+.trades-empty { text-align: center; opacity: 0.6; padding: 24px; }
+
+/* Chart craft */
+.chart-grid { stroke: rgba(255,255,255,0.07); stroke-width: 1; }
+.chart-grid-label { fill: rgba(255,255,255,0.38); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart-fill-top { stop-color: #ffffff; stop-opacity: 0.16; }
+.chart-fill-bottom { stop-color: #ffffff; stop-opacity: 0; }
+.chart-area { fill: url(#equity-fill); }
+.chart-line-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes chart-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .chart-line-draw { animation: none; stroke-dashoffset: 0; }
+}
+@media (max-width: 720px) {
+  .cmdk-btn span, .cmdk-btn kbd { display: none; }
+  .trades-count { margin-left: 0; }
 }

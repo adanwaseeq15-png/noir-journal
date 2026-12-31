@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { fmtMoney } from "@/lib/accounts";
 import {
@@ -90,7 +91,7 @@ export default async function WeekPage({
 
       <nav className="week-nav">
         <Link href={`/week?w=${prev}`} className="btn btn-ghost">
-          ← Previous week
+          <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" /> Previous week
         </Link>
         {isCurrent ? (
           <span className="week-now">This week</span>
@@ -101,7 +102,7 @@ export default async function WeekPage({
         )}
         {!isCurrent && monday < currentMonday ? (
           <Link href={`/week?w=${next}`} className="btn btn-ghost">
-            Next week →
+            Next week <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" />
           </Link>
         ) : (
           <span />

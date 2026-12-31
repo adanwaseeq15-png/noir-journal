@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { LogOut } from "lucide-react";
 
 export default function LogoutButton() {
   const router = useRouter();
@@ -23,7 +24,7 @@ export default function LogoutButton() {
 
   return (
     <button className="btn btn-ghost" onClick={onLogout} disabled={busy}>
-      {busy ? "…" : "Log out"}
+      <LogOut size={15} strokeWidth={1.75} aria-hidden="true" /> {busy ? "…" : "Log out"}
     </button>
   );
 }

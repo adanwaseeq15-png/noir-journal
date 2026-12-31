@@ -12,6 +12,7 @@ import {
 } from "@/lib/accounts";
 import { getAccountStats } from "@/lib/stats";
 import { requireUser } from "@/lib/auth";
+import AnimatedMoney from "@/components/AnimatedNumber";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +54,7 @@ export default async function HomePage() {
                   <span className="badge">{ddTypeLabel(a.dd_type)}</span>
                   <span className="badge">{phaseLabel(a.phase)}</span>
                 </div>
-                <div className="balance">{fmtMoney(s.currentBalance, a.currency)}</div>
+                <div className="balance"><AnimatedMoney value={s.currentBalance} currency={a.currency} /></div>
                 <div className="balance-sub">
                   {s.trades.length > 0 ? (
                     <>

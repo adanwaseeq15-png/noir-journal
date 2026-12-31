@@ -35,6 +35,10 @@ bundled backgrounds and set the panel material (Solid / Frosted / Clear
 glass) and picture strength. Your choice is saved between launches, and
 everything floats in rounded translucent panels over the picture.
 
+Press **Ctrl+K** (or "Jump to…" in the header) to jump straight to a
+section or an account journal. In an account, the trades table sorts by
+any column and filters by result or search text.
+
 ## Accounts & sign-in
 
 Noir has full user accounts: **sign up** (name, email, password with

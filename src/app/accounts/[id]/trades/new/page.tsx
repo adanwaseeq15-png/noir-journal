@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import db from "@/lib/db";
 import type { Account } from "@/lib/accounts";
@@ -22,7 +23,7 @@ export default async function LogTradePage({
   return (
     <div className="form-wrap">
       <Link href={`/accounts/${account.id}`} className="backlink">
-        ← {account.name}
+        <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" className="inline-icon" /> {account.name}
       </Link>
       <div className="page-head">
         <h1>Log trade</h1>

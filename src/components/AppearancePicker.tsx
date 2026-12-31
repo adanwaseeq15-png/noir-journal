@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Image as ImageIcon, X } from "lucide-react";
 import {
   BACKGROUNDS,
   DEFAULT_APPEARANCE,
@@ -26,6 +28,7 @@ const MATERIALS: { value: Material; label: string }[] = [
  */
 export default function AppearancePicker() {
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
   // The drawer starts closed, so reading localStorage in the initial
   // state cannot cause a hydration mismatch.
   const [appearance, setAppearance] = useState<Appearance>(() =>
@@ -57,18 +60,19 @@ export default function AppearancePicker() {
         aria-haspopup="dialog"
         title="Make it yours — background, material, picture strength"
       >
-        <svg viewBox="0 0 20 20" className="appearance-btn-icon" aria-hidden="true">
-          <rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          <circle cx="7" cy="8" r="1.6" fill="currentColor" />
-          <path d="M3 15.5 8 10.5l3 2.5 2.5-2L17 14.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
+<ImageIcon size={15} strokeWidth={1.75} aria-hidden="true" />
         Make it yours
       </button>
 
+      <AnimatePresence>
       {open && (
         <>
-          <div className="sync-backdrop" onClick={() => setOpen(false)} />
-          <aside
+          <motion.div className="sync-backdrop" onClick={() => setOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }} />
+          <motion.aside
+            initial={reduce ? { opacity: 0 } : { x: 24, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={reduce ? { opacity: 0 } : { x: 24, opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="appearance-panel"
             role="dialog"
             aria-modal="true"
@@ -81,7 +85,7 @@ export default function AppearancePicker() {
                 onClick={() => setOpen(false)}
                 aria-label="Close"
               >
-                ×
+                <X size={16} strokeWidth={1.75} aria-hidden="true" />
               </button>
             </div>
 
@@ -157,9 +161,10 @@ export default function AppearancePicker() {
               />
               <span className="strength-value">{appearance.strength}%</span>
             </div>
-          </aside>
+          </motion.aside>
         </>
       )}
+      </AnimatePresence>
     </>
   );
 }
